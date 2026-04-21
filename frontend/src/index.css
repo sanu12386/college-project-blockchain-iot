@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0a1a;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0f0f2e; }
+::-webkit-scrollbar-thumb { background: #4338ca; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+/* ── Glassmorphism card ───────────────────────────────────── */
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-white/8 hover:border-primary-500/40 hover:shadow-lg hover:shadow-primary-500/10;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold rounded-xl
+           transition-all duration-200 hover:from-primary-500 hover:to-primary-400 hover:shadow-lg
+           hover:shadow-primary-500/30 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white/10 border border-white/20 text-white font-semibold rounded-xl
+           transition-all duration-200 hover:bg-white/15 hover:border-white/30 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply px-6 py-3 bg-gradient-to-r from-red-700 to-red-600 text-white font-semibold rounded-xl
+           transition-all duration-200 hover:from-red-600 hover:to-red-500 hover:shadow-lg
+           hover:shadow-red-500/30 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-success {
+    @apply px-6 py-3 bg-gradient-to-r from-emerald-700 to-emerald-600 text-white font-semibold rounded-xl
+           transition-all duration-200 hover:from-emerald-600 hover:to-emerald-500 hover:shadow-lg
+           hover:shadow-emerald-500/30 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500
+           focus:outline-none focus:border-primary-500/60 focus:bg-white/8 focus:ring-2 focus:ring-primary-500/20
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-slate-300 mb-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-green  { @apply badge bg-emerald-500/20 text-emerald-400 border border-emerald-500/30; }
+  .badge-blue   { @apply badge bg-primary-500/20 text-primary-400 border border-primary-500/30; }
+  .badge-yellow { @apply badge bg-yellow-500/20 text-yellow-400 border border-yellow-500/30; }
+  .badge-red    { @apply badge bg-red-500/20 text-red-400 border border-red-500/30; }
+  .badge-gray   { @apply badge bg-slate-500/20 text-slate-400 border border-slate-500/30; }
+
+  .stat-card {
+    @apply glass-card p-6 flex flex-col gap-2;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent;
+  }
+
+  .section-title {
+    @apply text-xl font-semibold text-white;
+  }
+
+  .divider {
+    @apply border-t border-white/10 my-6;
+  }
+
+  /* Animated gradient border */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #6366f1, #10b981, #6366f1);
+    z-index: -1;
+    opacity: 0.5;
+    transition: opacity 0.3s;
+  }
+  .glow-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 font-medium
+           transition-all duration-200 cursor-pointer hover:bg-white/10 hover:text-white;
+  }
+  .nav-item.active {
+    @apply bg-primary-600/30 text-primary-300 border border-primary-500/30;
+  }
+
+  /* IoT metric card */
+  .metric-card {
+    @apply glass-card p-4 flex flex-col items-center gap-2 text-center;
+  }
+
+  /* Table */
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .data-table th {
+    @apply text-left text-slate-400 font-medium pb-3 text-xs uppercase tracking-wider;
+  }
+  .data-table td {
+    @apply py-3 border-t border-white/5 text-slate-300;
+  }
+  .data-table tr:hover td {
+    @apply bg-white/3 text-white;
+  }
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Stars background helper */
+.bg-stars {
+  background-image: 
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 70%, rgba(255,255,255,0.15) 0%, transparent 100%);
+}
+
+/* Spinner */
+.spinner {
+  width: 24px; height: 24px;
+  border: 3px solid rgba(99,102,241,0.3);
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
